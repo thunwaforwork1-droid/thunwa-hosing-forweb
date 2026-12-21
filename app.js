@@ -191,6 +191,7 @@ const SCENES = {
   },
 
   async chat() {
+    if (C.chatBg) $('#chat').style.backgroundImage = `url("${C.chatBg}")`;   // พื้นหลังแชตที่ใส่เอง
     const box = $('#msgs'), ch = $('#choices'), stat = $('#cstat'), run = box.dataset.run = Date.now();
     box.replaceChildren();                                  // เข้าฉากซ้ำ = เริ่มแชทใหม่
     const ava = $('#ava'); ava.textContent = [...C.names.from][0] ?? '';
