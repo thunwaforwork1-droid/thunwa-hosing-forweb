@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FFF6E9">
+<title>Merry Christmas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playpen+Sans+Thai:wght@300;400;500&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css">
+<script src="config.js" defer></script>
+<script src="app.js" defer></script>
+<script>window.X3Dready = new Promise(r => window.__x3d = r)</script>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+<script type="module" src="three-scenes.js"></script>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<button id="musicBtn" class="music off" aria-label="เปิดหรือปิดเพลง">♪</button>
+<audio id="music" preload="none" loop></audio>
+
+<!-- 1 กล่องของขวัญ -->
+<section id="gift" class="scene">
+  <p class="hand hint1" data-t="gift.tapText"></p>
+  <div class="giftwrap">
+    <div class="env" id="env">
+      <div class="env-back"></div>
+      <div class="letter-card"><p data-t="gift.card"></p><small>แตะการ์ดเพื่อไปต่อ</small></div>
+      <div class="env-front"></div>
+      <div class="env-flap"></div>
+      <img class="seal" src="images/stickers/holly.webp" alt="">
+    </div>
+    <div class="gbox" id="gbox"><div class="gbody"></div><div class="glid"></div><i class="sparks"></i></div>
+    <p class="hint hint2">แตะซองจดหมาย</p>
+  </div>
+</section>
+
+<!-- 2 ใส่รหัส -->
+<section id="code" class="scene">
+  <h1 class="cut" id="cut"></h1>
+  <p class="hint" data-t="code.hint"></p>
+  <div class="tags" id="tags"></div>
+  <div class="pad" id="pad">
+    <button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button>
+    <button>7</button><button>8</button><button>9</button><span></span><button>0</button><button class="del" aria-label="ลบ">⌫</button>
+  </div>
+  <img class="deco d1" src="images/stickers/holly.webp" alt="" loading="lazy">
+  <img class="deco d2" src="images/stickers/cookie.webp" alt="" loading="lazy">
+</section>
+
+<!-- 3 แชท -->
+<section id="chat" class="scene">
+  <header class="chead"><span class="ava" id="ava"></span><div><b data-t="names.from"></b><small id="cstat">ออนไลน์</small></div></header>
+  <div class="msgs" id="msgs"></div>
+  <div class="choices" id="choices"></div>
+</section>
+
+<!-- 4 ควิซ -->
+<section id="quiz" class="scene">
+  <div class="qcard" id="qcard">
+    <img class="deco clip" src="images/stickers/candy.webp" alt="" loading="lazy">
+    <img class="deco stk" id="qstk" src="images/stickers/cookie.webp" alt="" loading="lazy">
+    <span class="deco tagstk">ho ho ♥</span>
+    <p class="qn" id="qn"></p>
+    <h2 class="qq" id="qq"></h2>
+    <div class="qa" id="qa"></div>
+    <p class="qfb" id="qfb"></p>
+  </div>
+</section>
+
+<!-- 5 ตู้กาชา -->
+<section id="gacha" class="scene">
+  <h2 class="hand" data-t="gacha.title"></h2>
+  <div class="machine" id="machine">
+    <svg class="mbody" viewBox="0 0 200 290" aria-hidden="true">
+      <defs><g id="cp"><circle r="13"/><path d="M-13 0a13 13 0 0 1 26 0z" fill="#fff" fill-opacity=".85"/></g></defs>
+      <rect class="y" x="84" y="8" width="32" height="14" rx="6"/>
+      <circle cx="100" cy="94" r="74" fill="#fff" fill-opacity=".55" class="sg" stroke-width="7"/>
+      <use href="#cp" x="68" y="146" fill="#B8232F"/><use href="#cp" x="96" y="148" fill="#E3B04B"/><use href="#cp" x="124" y="146" fill="#1E5B3F"/>
+      <use href="#cp" x="50" y="124" fill="#F2A0AC"/><use href="#cp" x="76" y="122" fill="#8fc1e3"/><use href="#cp" x="102" y="122" fill="#B8232F"/>
+      <use href="#cp" x="128" y="124" fill="#E3B04B"/><use href="#cp" x="150" y="126" fill="#1E5B3F"/><use href="#cp" x="64" y="98" fill="#E3B04B"/>
+      <use href="#cp" x="90" y="96" fill="#1E5B3F"/><use href="#cp" x="117" y="99" fill="#F2A0AC"/><use href="#cp" x="140" y="102" fill="#B8232F"/>
+      <path d="M50 70a58 58 0 0 1 36-38" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <rect class="g" x="56" y="160" width="88" height="14" rx="4"/>
+      <rect class="r sg" x="24" y="170" width="152" height="112" rx="18" stroke-width="6"/>
+      <circle class="c" cx="100" cy="207" r="27"/>
+      <g class="knob"><circle class="y" cx="100" cy="207" r="20"/><rect x="96" y="190" width="8" height="34" rx="4" fill="#fff"/></g>
+      <rect x="120" y="240" width="42" height="30" rx="8" fill="#6b1119"/>
+      <rect class="c" x="36" y="246" width="72" height="22" rx="6"/>
+      <text x="72" y="261" text-anchor="middle" class="lbl" textLength="62" lengthAdjust="spacingAndGlyphs">MERRY GACHA</text>
+    </svg>
+    <div class="cap" id="cap"><i></i><i></i></div>
+  </div>
+  <p class="hint" id="gHint">แตะตู้เพื่อหมุน</p>
+  <div class="cpn">
+    <div class="tk">
+      <img class="deco ck" src="images/stickers/bear.webp" alt="" loading="lazy">
+      <small>คูปองจาก<span data-t="names.from"></span></small>
+      <p id="cText"></p>
+      <small>ใช้ได้ 1 ครั้ง</small>
+      <div class="row"><button class="btn ghost" id="again">หมุนอีก (<span></span>)</button><button class="btn next">ไปต่อ</button></div>
+    </div>
+    <div class="stub" id="stub">ฉีกตามรอยปรุ</div>
+    <p class="kept" id="kept"></p>
+  </div>
+</section>
+
+<!-- 6 แต่งต้นคริสต์มาส -->
+<section id="tree" class="scene arr">
+  <h2 class="hand" data-t="tree.title"></h2>
+  <div class="stage">
+    <svg class="base" viewBox="0 0 240 300" aria-hidden="true">
+      <ellipse cx="120" cy="284" rx="114" ry="16" fill="#fff"/>
+      <ellipse cx="120" cy="281" rx="96" ry="9" fill="#e6eef7"/>
+      <rect x="106" y="236" width="28" height="44" rx="5" fill="#7b4a2c"/>
+      <g class="g sg" stroke-width="16" stroke-linejoin="round"><path d="M120 122 38 246h164z"/><path d="M120 74 54 186h132z"/><path d="M120 32 70 124h100z"/></g>
+      <g fill="#fff" fill-opacity=".12"><path d="M120 122 38 246h50z"/><path d="M120 74 54 186h46z"/><path d="M120 32 70 124h38z"/></g>
+      <g class="garland" fill="none" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 13"><path d="M80 112q42 22 84-6"/><path d="M62 172q58 30 116-8"/><path d="M46 232q74 30 148-6"/></g>
+    </svg>
+    <img class="star deco" src="images/stickers/item-star.webp" alt="" loading="lazy">
+    <div class="slots"></div>
+  </div>
+  <p class="hint">แตะหรือลากของไปติดบนต้น <b class="cnt"></b></p>
+  <div class="tray"></div>
+  <div class="row"><button class="btn finish hide">วางดาวบนยอด</button></div>
+  <div class="msgcard"><p data-t="tree.message"></p><button class="btn next">ไปต่อ</button></div>
+</section>
+
+<!-- 7 จัดช่อดอกไม้ -->
+<section id="bouquet" class="scene arr">
+  <h2 class="hand" data-t="bouquet.title"></h2>
+  <div class="stage">
+    <svg class="base" viewBox="0 0 240 300" aria-hidden="true">
+      <path d="M26 98Q120 52 214 98L120 292z" fill="#e6cfb0"/>
+      <path d="M42 106Q120 70 198 106L120 270z" class="p"/>
+    </svg>
+    <div class="slots"></div>
+    <svg class="front" viewBox="0 0 240 300" aria-hidden="true">
+      <path class="k" d="M50 132q35 10 70 0t70 0L120 298z"/>
+      <path d="M50 132 120 298M120 132v166" stroke="#a37b55" stroke-width="2" fill="none" opacity=".5"/>
+      <g class="bow">
+        <path class="r" d="M120 222c-32-24-50-6-42 9s28 6 42-9zM120 222c32-24 50-6 42 9s-28 6-42-9z"/>
+        <path class="r" d="M116 226l-16 42 11-4 7 10 4-46zM124 226l16 42-11-4-7 10-4-46z"/>
+        <circle class="y" cx="120" cy="224" r="8"/>
+      </g>
+    </svg>
+  </div>
+  <p class="hint"><span class="ht">แตะดอกไม้เพื่อใส่ช่อ</span> <b class="cnt"></b></p>
+  <div class="tray"></div>
+  <div class="row"><button class="btn ghost undo hide">เอาดอกล่าสุดออก</button><button class="btn finish hide">ห่อช่อ</button></div>
+  <div class="msgcard"><p data-t="bouquet.message"></p><button class="btn next">ไปต่อ</button></div>
+</section>
+
+<!-- 8 กล้องโพลารอยด์ -->
+<section id="photos" class="scene">
+  <p class="hand intro" data-t="photoText.intro"></p>
+  <div class="camwrap">
+    <p class="hand" data-t="photoText.smile"></p>
+    <div class="cam" id="cam">
+      <svg viewBox="0 0 200 170" aria-hidden="true">
+        <rect x="18" y="96" width="164" height="58" rx="14" fill="#3a3333"/>
+        <rect x="18" y="44" width="164" height="72" rx="18" fill="#fbf7f0" stroke="#e6dccd" stroke-width="3"/>
+        <rect class="r" x="34" y="122" width="9" height="24"/><rect class="y" x="45" y="122" width="9" height="24"/><rect class="g" x="56" y="122" width="9" height="24"/>
+        <circle cx="104" cy="82" r="32" fill="#2f2a2a"/><circle cx="104" cy="82" r="21" fill="#4f6f8f"/><circle cx="96" cy="74" r="6" fill="#fff" fill-opacity=".75"/>
+        <rect x="144" y="54" width="26" height="17" rx="4" fill="#3a3434"/><rect x="148" y="57" width="18" height="11" rx="2" fill="#fff6d8"/>
+        <circle class="r" cx="40" cy="66" r="8"/>
+        <rect x="64" y="140" width="80" height="6" rx="3" fill="#120f0f"/>
+        <g transform="rotate(-16 70 40)"><path class="r" d="M34 48c4-32 34-44 62-34-12 6-16 18-10 34z"/><rect x="26" y="40" width="74" height="16" rx="8" fill="#fff"/><circle cx="98" cy="15" r="9" fill="#fff"/></g>
+      </svg>
+    </div>
+    <figure class="pol out" id="outp"><img alt="" loading="lazy"><figcaption></figcaption></figure>
+  </div>
+  <p class="hand outro next" data-t="photoText.outro"></p>
+  <div class="zoom hide" id="zoom"><figure class="pol"><img alt=""><figcaption></figcaption></figure></div>
+  <div class="stash"></div>
+</section>
+
+<!-- 9 จดหมาย -->
+<section id="letter" class="scene scroll">
+  <div class="sheet">
+    <div class="pics top"></div>
+    <article class="card"><p class="txt" data-t="letter"></p><svg class="sign" viewBox="0 0 240 70" aria-hidden="true"><text x="232" y="52" text-anchor="end"></text></svg></article>
+    <div class="pics bot"></div>
+    <img class="deco s1" src="images/stickers/star.webp" alt="" loading="lazy">
+    <img class="deco s2" src="images/stickers/holly.webp" alt="" loading="lazy">
+    <img class="deco s3" src="images/stickers/ornament.webp" alt="" loading="lazy">
+    <img class="deco s4" src="images/stickers/bear.webp" alt="" loading="lazy">
+    <span class="deco tagstk s5">Merry Xmas ♥</span>
+  </div>
+  <button class="btn" id="restart">ดูใหม่ตั้งแต่ต้น</button>
+</section>
+</body>
+</html>
